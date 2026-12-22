@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src https://kqatzgclcxrkibvywigo.supabase.co https://brasilapi.com.br; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Cadastro de fornecedores · Vulp Air</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Aspekta;src:url('fonte.woff2') format("woff2");font-weight:100 900}
+:root{--claro:#e6f8fa;--turq:#5adce8;--esc:#07384d;--limao:#dceb15;--line:#d3dde1;--ctl:#6b8590;--muted:#4a6370;--focus:#715ed0;--err:#b42318;--err-s:#fdecea;--display:Aspekta,"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--claro);color:var(--esc);font:16px/24px "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.topo{background:var(--esc);color:#fff;position:relative;overflow:hidden}
+.topo .in{max-width:1040px;margin:0 auto;padding:32px 24px 104px;position:relative;z-index:1}
+.topo img{display:block;width:163px;height:40px}
+.topo h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin-top:36px;max-width:15em}
+.topo p{font-size:18px;line-height:26px;margin-top:14px;max-width:34em}
+.arco{position:absolute;top:0;right:0;width:clamp(110px,22vw,260px);aspect-ratio:1;background:var(--turq);border-radius:0 0 0 100%}
+.bloco{position:absolute;top:0;right:clamp(110px,22vw,260px);width:clamp(32px,5vw,60px);aspect-ratio:1;background:var(--limao);border-radius:0 0 0 16px}
+.wrap{max-width:1040px;margin:-64px auto 0;padding:0 24px 64px;position:relative;z-index:2;display:grid;grid-template-columns:232px minmax(0,1fr);gap:24px;align-items:start}
+.etapas{list-style:none;margin:0;padding:20px;background:#fff;border-radius:16px;position:sticky;top:20px;display:grid;gap:4px}
+.etapas button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;padding:8px;border-radius:8px;font-weight:500;color:var(--muted);cursor:default}
+.etapas button:focus-visible{outline:2px solid var(--focus)}
+.etapas i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--display);background:#fff;border:1.5px solid var(--line);color:var(--muted)}
+.etapas .on button{color:var(--esc);font-weight:600}.etapas .on i{background:var(--limao);border-color:var(--limao);color:var(--esc)}
+.etapas .ok button{color:var(--esc);cursor:pointer}.etapas .ok button:hover{background:var(--claro)}.etapas .ok i{background:var(--esc);border-color:var(--esc);color:var(--turq)}
+.folha{background:#fff;border-radius:16px;padding:36px 40px 32px}
+.folha h2{font-size:32px;line-height:40px}
+.folha h2:focus{outline:0}
+.folha .abre{color:var(--muted);margin-top:8px;max-width:62ch}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 16px;margin-top:28px}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
+label.r,legend{display:block;font-size:15px;line-height:20px;font-weight:600;padding:0;margin-bottom:6px}
+label.r span,legend span{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select{width:100%;height:48px;font:inherit;color:var(--esc);background:#fff;border:1px solid var(--ctl);border-radius:4px;padding:0 12px}
+input:hover,select:hover{border-color:var(--esc)}
+.dica{font-size:14px;line-height:20px;color:var(--muted);margin-top:6px}
+.erro{display:none;font-size:14px;line-height:20px;color:var(--err);font-weight:500;margin-top:6px}
+.ruim .erro{display:block}.ruim>input,.ruim>select{border:2px solid var(--err)}
+.pergunta{margin-top:32px}.pergunta legend{font-size:18px;line-height:26px;margin-bottom:4px}.pergunta .dica{margin:0 0 4px;max-width:62ch}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ops.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.op{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--ctl);border-radius:8px;cursor:pointer;transition:background-color .15s}
+.op:hover{background:var(--claro)}
+.op input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--esc)}
+.op:has(input:checked){background:var(--claro);border-color:var(--esc);box-shadow:inset 0 0 0 1px var(--esc);font-weight:500}
+.op:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}.op input:focus-visible{outline:0}
+.op small{display:block;font-size:14px;line-height:20px;color:var(--muted);font-weight:400}
+.nota{background:var(--claro);border-radius:12px;padding:16px 20px;margin-top:28px;font-size:15px;line-height:22px}
+.cnpj{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--esc);color:#fff;border-radius:16px;padding:20px 24px;margin-top:28px}
+.cnpj div{flex:1 1 240px}.cnpj b{display:block;font:600 clamp(22px,3.4vw,30px)/1.3 var(--display);color:var(--turq);font-variant-numeric:tabular-nums}
+.passos{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:p}
+.passos li{counter-increment:p;padding-left:44px;position:relative;min-height:32px}
+.passos li:before{content:counter(p);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--claro);display:grid;place-items:center;font:700 15px var(--display)}
+details{margin-top:20px;border:1px solid var(--line);border-radius:8px;padding:0 18px}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+details pre{margin:0 0 16px;background:var(--claro);border-radius:8px;padding:14px;overflow:auto;font:14px/21px ui-monospace,Consolas,monospace}
+details p{padding-bottom:12px;color:var(--muted);font-size:15px;line-height:22px}
+h3{font-size:20px;line-height:26px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.pe{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:36px}
+.btn{font:600 16px/24px "DM Sans",sans-serif;height:48px;padding:0 28px;border-radius:800px;border:1.5px solid transparent;cursor:pointer;transition:background-color .15s;white-space:nowrap}
+.btn.p{background:var(--esc);color:#fff;margin-left:auto}.btn.p:hover{background:#0b4c68}
+.btn.s{background:#fff;color:var(--esc);border-color:var(--esc)}.btn.s:hover{background:var(--claro)}
+.btn.a{background:var(--turq);color:var(--esc);height:44px;padding:0 22px}.btn.a:hover{background:var(--claro)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.falha{background:var(--err-s);border-radius:8px;padding:14px 18px;margin-top:24px}.falha b{color:var(--err)}.falha ul{margin:6px 0 0;padding-left:20px}
+.fim{padding:56px 40px;grid-column:1/-1}.fim h2{font-size:clamp(32px,5vw,44px);line-height:1.15}.fim>p{font-size:18px;line-height:28px;margin-top:14px;max-width:56ch}
+.fim .passos{max-width:60ch}
+.lgpd{font-size:14px;line-height:20px;color:var(--muted);margin-top:28px;max-width:70ch}
+.isca{position:absolute;left:-9999px}
+@media(max-width:800px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 12px 40px;gap:12px}.topo .in{padding:24px 20px 96px}.topo img{width:131px;height:32px}.topo h1{max-width:9em;margin-top:44px}
+.etapas{position:static;grid-template-columns:repeat(4,1fr);padding:12px 8px}.etapas.curta{grid-template-columns:repeat(3,1fr)}.etapas button{flex-direction:column;gap:4px;font-size:13px;line-height:16px;text-align:center;padding:4px 2px}
+.folha{padding:28px 20px 24px}.folha h2{font-size:28px;line-height:34px}.fim{padding:40px 24px}.ops,.ops.tres{grid-template-columns:minmax(0,1fr)}.c4,.c3{grid-column:span 6}.c2,.c1{grid-column:span 3}.pe .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.btn{font-family:inherit}
+</style></head>
+<body>
+<noscript><p style="padding:20px;font:16px/24px Arial">Este formulário precisa de JavaScript. Ative o JavaScript no navegador ou responda ao e-mail que você recebeu.</p></noscript>
+<header class="topo"><span class="bloco"></span><span class="arco"></span><div class="in">
+  <img src="logo.png" alt="Vulp Air">
+  <h1>Atualização cadastral de fornecedores</h1>
+  <p id="chamada">As informações serão usadas na adequação da Vulp Air às mudanças da Reforma Tributária, que começam a valer em janeiro de 2027.</p>
+</div></header>
+
+<main class="wrap" id="wrap">
+<ol class="etapas" id="etapas">
+  <li><button type="button"><i>1</i>Empresa</button></li><li><button type="button"><i>2</i>Fiscal</button></li>
+  <li><button type="button"><i>3</i>Pagamento</button></li><li><button type="button"><i>4</i>Responsável</button></li>
+</ol>
+<form class="folha" id="form" novalidate>
+
+<section data-e="1">
+  <h2 tabindex="-1">Dados da empresa</h2>
+  <p class="abre">Informe os dados do CNPJ que emite as notas para a Vulp Air (antiga Colortel). Se mais de uma filial emite, envie um formulário para cada CNPJ.</p>
+  <div class="grade">
+    <div class="c3 campo"><label class="r" for="cnpj" id="rCnpj">CNPJ</label><input type="text" id="cnpj" name="cnpj" autocomplete="off" maxlength="18" data-req="Confira o CNPJ."><p class="erro"></p><p class="dica" id="cnpjDica" role="status"></p></div>
+    <div class="c3 campo" data-v="completo"><label class="r" for="fantasia">Nome fantasia <span>(opcional)</span></label><input type="text" id="fantasia" name="fantasia" maxlength="200"></div>
+    <div class="c6 campo"><label class="r" for="razao" id="rRazao">Razão social</label><input type="text" id="razao" name="razao" autocomplete="organization" maxlength="200" data-req="Informe a razão social."><p class="erro"></p></div>
+    <div class="c3 campo" data-v="completo"><label class="r" for="ie">Inscrição estadual <span>(se houver)</span></label><input type="text" id="ie" name="ie" maxlength="30"></div>
+    <div class="c3 campo" data-v="completo"><label class="r" for="im">Inscrição municipal <span>(se houver)</span></label><input type="text" id="im" name="im" maxlength="30"></div>
+    <div class="c2 campo"><label class="r" for="cep">CEP</label><input type="text" id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" data-req="Informe o CEP."><p class="erro"></p></div>
+    <div class="c4 campo"><label class="r" for="logradouro">Logradouro</label><input type="text" id="logradouro" name="logradouro" maxlength="200" data-req="Informe o logradouro."><p class="erro"></p></div>
+    <div class="c2 campo"><label class="r" for="numero">Número</label><input type="text" id="numero" name="numero" maxlength="20" data-req="Informe o número ou S/N."><p class="erro"></p></div>
+    <div class="c4 campo"><label class="r" for="complemento">Complemento <span>(opcional)</span></label><input type="text" id="complemento" name="complemento" maxlength="200"></div>
+    <div class="c3 campo"><label class="r" for="bairro">Bairro</label><input type="text" id="bairro" name="bairro" maxlength="200" data-req="Informe o bairro."><p class="erro"></p></div>
+    <div class="c2 campo"><label class="r" for="cidade">Cidade</label><input type="text" id="cidade" name="cidade" maxlength="200" data-req="Informe a cidade."><p class="erro"></p></div>
+    <div class="c1 campo"><label class="r" for="uf">UF</label><select id="uf" name="uf" data-req="Escolha."><option value=""></option></select><p class="erro"></p></div>
+  </div>
+</section>
+
+<section data-e="2" hidden>
+  <h2 tabindex="-1">Situação fiscal</h2>
+  <p class="abre">Informe a situação tributária da empresa e os documentos fiscais que ela emite.</p>
+  <fieldset class="pergunta campo" data-grupo="regime" data-req="Escolha o regime tributário."><legend>Qual é o regime tributário da empresa hoje?</legend><div class="ops"></div><p class="erro"></p></fieldset>
+  <fieldset class="pergunta campo" id="qRegular" data-grupo="regular" data-req="Escolha uma opção." hidden><legend>A empresa optou por recolher IBS e CBS fora do Simples a partir de janeiro de 2027?</legend><p class="dica">É o chamado regime regular, ou Simples híbrido. A opção para o primeiro semestre foi feita até 30/10/2026, no Portal do Simples Nacional. Se tiver dúvida, pergunte ao seu contador.</p><div class="ops tres"></div><p class="erro"></p></fieldset>
+  <fieldset class="pergunta campo" data-grupo="documentos" data-multi data-req="Escolha pelo menos uma opção."><legend>Quais documentos a empresa emite para a Vulp Air?</legend><p class="dica">Marque todos que se aplicam.</p><div class="ops"></div><p class="erro"></p></fieldset>
+  <div class="campo" id="dMunicipio" style="margin-top:20px" hidden><label class="r" for="municipio">Em qual município você emite a nota de serviço?</label><input type="text" id="municipio" name="municipio" autocomplete="off" maxlength="200" data-req="Informe o município."><p class="erro"></p><p class="dica">Escreva a cidade e o estado, como Santos/SP. Se for mais de um município, separe com vírgula.</p></div>
+  <fieldset class="pergunta campo" data-grupo="pronta" data-req="Escolha uma opção."><legend>A empresa estará pronta para emitir notas com CBS e IBS a partir de 01/01/2027?</legend><div class="ops"></div><p class="erro"></p></fieldset>
+</section>
+
+<section data-e="3" hidden>
+  <h2 tabindex="-1">Forma de pagamento alternativa</h2>
+  <p class="abre">As condições de pagamento atuais não mudam. A forma alternativa será usada somente quando o boleto não for recebido.</p>
+  <fieldset class="pergunta campo" data-grupo="pagamento" data-req="Escolha uma opção."><legend id="rPagamento">Qual forma de pagamento a empresa aceita além do boleto?</legend><div class="ops tres"></div><p class="erro"></p></fieldset>
+  <div class="grade" id="dPix" hidden>
+    <div class="c2 campo"><label class="r" for="tipoPix">Tipo de chave</label><select id="tipoPix" name="tipoPix" data-req="Escolha o tipo."><option value=""></option><option id="oDoc">CNPJ</option><option>E-mail</option><option>Telefone</option><option>Chave aleatória</option></select><p class="erro"></p></div>
+    <div class="c4 campo"><label class="r" for="chavePix">Chave Pix</label><input type="text" id="chavePix" name="chavePix" autocomplete="off" maxlength="100" data-req="Confira a chave Pix."><p class="erro"></p></div>
+  </div>
+  <div class="grade" id="dTed" hidden>
+    <div class="c3 campo"><label class="r" for="banco">Banco</label><input type="text" id="banco" name="banco" autocomplete="off" maxlength="80" data-req="Informe o banco."><p class="erro"></p><p class="dica">Número ou nome. Exemplo: 341, Itaú.</p></div>
+    <div class="c3 campo"><label class="r" for="tipoConta">Tipo de conta</label><select id="tipoConta" name="tipoConta" data-req="Escolha o tipo."><option value=""></option><option>Conta corrente</option><option>Conta poupança</option><option>Conta de pagamento</option></select><p class="erro"></p></div>
+    <div class="c3 campo"><label class="r" for="agencia">Agência</label><input type="text" id="agencia" name="agencia" autocomplete="off" maxlength="20" data-req="Informe a agência."><p class="erro"></p></div>
+    <div class="c3 campo"><label class="r" for="conta">Conta com dígito</label><input type="text" id="conta" name="conta" autocomplete="off" maxlength="30" data-req="Informe a conta."><p class="erro"></p></div>
+  </div>
+  <div class="campo" id="dTitular" style="margin-top:20px" hidden><label class="op"><input type="checkbox" id="titular" name="titular"><span id="rTitular">Confirmo que a chave ou a conta está no CNPJ da empresa.</span></label><p class="erro"></p></div>
+</section>
+
+<section data-e="4" hidden>
+  <h2 tabindex="-1">Responsável pelo preenchimento</h2>
+  <p class="abre">Informe o contato da empresa para assuntos fiscais e de pagamento.</p>
+  <div class="grade" style="margin-top:18px">
+    <div class="c3 campo" data-v="completo pagamento"><label class="r" for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="name" maxlength="200" data-req="Informe o seu nome."><p class="erro"></p></div>
+    <div class="c3 campo" data-v="completo pagamento"><label class="r" for="cargo">Cargo</label><input type="text" id="cargo" name="cargo" autocomplete="organization-title" maxlength="200" data-req="Informe o seu cargo."><p class="erro"></p></div>
+    <div class="c3 campo"><label class="r" for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" maxlength="200" data-req="Confira o e-mail."><p class="erro"></p></div>
+    <div class="c3 campo"><label class="r" for="telefone">Telefone com DDD</label><input type="tel" id="telefone" name="telefone" autocomplete="tel" maxlength="30" data-req="Informe o telefone com DDD."><p class="erro"></p></div>
+  </div>
+  <div class="isca" aria-hidden="true"><label>Site<input type="text" name="site" id="site" tabindex="-1" autocomplete="off"></label></div>
+  <p class="lgpd">As informações serão utilizadas para gestão cadastral, fiscal e de pagamentos de fornecedores da Vulp Air.</p>
+</section>
+
+<div class="falha" id="falha" role="alert" hidden></div>
+<div class="pe"><button type="button" class="btn s" id="voltar" hidden>Voltar</button><button type="submit" class="btn p" id="seguir">Continuar</button></div>
+</form>
+<section class="folha fim" id="fim" hidden>
+  <h2 tabindex="-1">Formulário recebido</h2>
+  <p>Agradecemos a colaboração. O número do protocolo é <b id="prot"></b>.</p>
+  <p>Se houver alteração nos dados, preencha o formulário novamente. Será considerada a resposta mais recente.</p>
+</section>
+</main>
+
+<script src="formulario.js"></script>
+</body></html>
